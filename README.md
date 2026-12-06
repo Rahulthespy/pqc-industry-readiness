@@ -1,12 +1,51 @@
-# PQC Implementation & Readiness Guide for Industry
+<div align="center">
+  <img src="assets/pqc-readiness-cover.png" alt="PQC Implementation and Readiness Guide for Industry: govern, discover, prioritize, design, verify, and assure." width="100%">
+  <h1>PQC Implementation &amp; Readiness Guide for Industry</h1>
+  <p><strong>Know what to migrate. Prove what changed. Keep proving it.</strong></p>
+  <p>A source-linked, implementation-focused framework for post-quantum cryptography (PQC):<br>cryptographic discovery, risk-based migration, interoperability, red-team validation, and continuous self-testing.</p>
+</div>
 
-A source-linked, implementation-focused framework for post-quantum cryptography (PQC): cryptographic discovery, risk-based migration, interoperability, red-team validation, and continuous self-testing.
+<p align="center">
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="series/README.md">Six-Part Series</a> ·
+  <a href="docs/02-implementation-guide.md">Implementation Guide</a> ·
+  <a href="docs/03-testing-and-assurance.md">Testing &amp; Assurance</a> ·
+  <a href="templates/">Templates</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Rahulthespy/pqc-industry-readiness/actions/workflows/validate.yml"><img src="https://github.com/Rahulthespy/pqc-industry-readiness/actions/workflows/validate.yml/badge.svg" alt="Validation status"></a>
+  <a href="docs/references.md"><img src="https://img.shields.io/badge/standards-NIST_FIPS_203_%2F_204_%2F_205-0B7285" alt="Standards: NIST FIPS 203, 204, and 205"></a>
+  <a href="LICENSES/CC-BY-4.0.txt"><img src="https://img.shields.io/badge/docs-CC_BY_4.0-1F6FEB" alt="Documentation license: CC BY 4.0"></a>
+  <a href="LICENSES/MIT.txt"><img src="https://img.shields.io/badge/code-MIT-2E7D32" alt="Code license: MIT"></a>
+</p>
 
 **Reference date:** 6 December 2026  
-**Audience:** industry risk owners, security architects, engineers, procurement teams, auditors, and authorized red teams.  
-**Status:** general guidance and reusable tooling. It is not an assessment of any organization, a compliance certificate, or a substitute for protocol-specific cryptographic review.
+**Audience:** industry risk owners, security architects, engineers, procurement teams, auditors, and authorized red teams.
 
-![Six stages of the PQC migration lifecycle: govern, discover, prioritize, design, verify and deploy, and assure.](assets/pqc-migration-lifecycle.jpg)
+> **Scope:** general guidance and reusable tooling—not an assessment of any organization, a compliance certificate, or a substitute for protocol-specific cryptographic review.
+
+## The problem
+
+Quantum-vulnerable public-key cryptography is embedded in applications, protocols, certificates, firmware, devices, cloud services, and supplier dependencies. Migration is therefore an organizational and engineering program—not a library upgrade.
+
+Three questions drive this repository:
+
+1. **Where is cryptography actually used?** Build an inventory with coverage evidence, ownership, dependencies, and explicit unknowns.
+2. **What should move first, and to what?** Prioritize by exposure and lifetime, then select final standards and protocol-specific profiles.
+3. **Can you prove the result?** Separate algorithm support from configuration, live negotiation, correct implementation, and ongoing operational assurance.
+
+## What this repository provides
+
+| Capability | Included resources |
+| --- | --- |
+| Learn the complete lifecycle | Six detailed stage guides with editable flows, infographics, fictional examples, and exit checks |
+| Establish readiness | Readiness framework, scorecard, governance crosswalk, and evidence requirements |
+| Discover cryptography | Inventory and CBOM guidance, dependency mapping, and reusable inventory template |
+| Plan and implement migration | Standards baseline, architecture guidance, industry playbooks, and migration plan |
+| Verify deployed systems | Known-answer, interoperability, negative, authorized red-team, and live-evidence methods |
+| Sustain assurance | Continuous self-testing, drift detection, exception expiry, and classical retirement guidance |
+| Run local checks | Dependency-free readiness reporter, TLS 1.3 hybrid probe, and automated repository tests |
 
 ## Six-part PQC readiness series
 
@@ -20,6 +59,8 @@ A source-linked, implementation-focused framework for post-quantum cryptography 
 | [04](series/04-architecture-and-implementation.md) | Design and implement | Standards-based profiles, crypto-agility, and safe sequencing |
 | [05](series/05-verification-red-team-and-deployment.md) | Verify, red-team, and deploy | KATs, interoperability, adverse tests, canaries, and live evidence |
 | [06](series/06-operational-assurance-and-retirement.md) | Assure and retire | Continuous self-tests, drift response, and classical retirement |
+
+![Six stages of the PQC migration lifecycle: govern, discover, prioritize, design, verify and deploy, and assure.](assets/pqc-migration-lifecycle.jpg)
 
 ## The central rule
 
@@ -81,11 +122,21 @@ These dates have different scopes; none should be presented as a universal indus
 
 Every organization still needs its own risk-based deadlines. Long data lifetimes, recorded-ciphertext exposure, long-lived trust anchors, slow hardware replacement, and external dependencies can require earlier action.
 
-## Runnable checks
+## Quick start
+
+Clone the repository and run the included fictional assessment:
+
+```bash
+git clone https://github.com/Rahulthespy/pqc-industry-readiness.git
+cd pqc-industry-readiness
+python3 tools/readiness_check.py examples/readiness-assessment.json
+```
 
 The tools use only the Python standard library. They never request private keys, passwords, session keys, or decrypted traffic.
 
 ### 1. Readiness evidence reporter
+
+Run the example again directly, or replace it with an assessment based on your own authorized evidence:
 
 ```bash
 python3 tools/readiness_check.py examples/readiness-assessment.json
@@ -99,7 +150,7 @@ Add `--strict` in CI to return a failure when operational or migration gaps rema
 python3 tools/readiness_check.py path/to/assessment.json --strict
 ```
 
-### 2. Single-endpoint TLS 1.3 hybrid probe
+### 2. Probe a single authorized TLS 1.3 endpoint
 
 Requires **OpenSSL 3.5 or later** and explicit authorization to test the endpoint. The command performs one connection, verifies the certificate and hostname, and records only connection metadata.
 
@@ -144,7 +195,7 @@ Self-tests demonstrate expected behavior at a point in time. They do not prove m
 ## Repository layout
 
 ```text
-assets/       Overview images, editable series infographics, and accessibility text
+assets/       Cover, overview images, editable infographics, and accessibility text
 series/       Six detailed stage guides with flows, examples, and exit checks
 docs/         Implementation, readiness, assurance, sector, and governance guides
 examples/     Clearly labelled fictional assessment data
@@ -162,4 +213,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Technical
 
 Documentation and original visual assets are released under [CC BY 4.0](LICENSES/CC-BY-4.0.txt); software is released under the [MIT License](LICENSES/MIT.txt). See [CITATION.cff](CITATION.cff).
 
-The three overview JPGs were generated with **Nano Banana Pro** and reviewed for technical labels. The six series infographics are accessible, editable SVGs generated by `tools/generate_series_infographics.py`. All diagrams are explanatory, not normative; the cited standards and protocol specifications govern.
+The repository cover is available as a GitHub-ready PNG and an editable, accessible SVG. The three overview JPGs were generated with **Nano Banana Pro** and reviewed for technical labels. The six series infographics are accessible, editable SVGs generated by `tools/generate_series_infographics.py`. All diagrams are explanatory, not normative; the cited standards and protocol specifications govern.

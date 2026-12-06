@@ -1,6 +1,12 @@
 # Visual assets and alternative text
 
-The three overview JPG visuals were generated with Nano Banana Pro for this guide and reviewed for technical labels. The six series SVG infographics are generated locally by `tools/generate_series_infographics.py`, with embedded accessible titles/descriptions and automated label checks. All visuals are explanatory, not normative. The written guides and cited primary sources control if a diagram is ambiguous.
+The repository cover is an editable SVG with a rendered PNG for reliable GitHub display. The three overview JPG visuals were generated with Nano Banana Pro for this guide and reviewed for technical labels. The six series SVG infographics are generated locally by `tools/generate_series_infographics.py`, with embedded accessible titles/descriptions and automated label checks. All visuals are explanatory, not normative. The written guides and cited primary sources control if a diagram is ambiguous.
+
+## `pqc-readiness-cover.png` and `pqc-readiness-cover.svg`
+
+**Short alt text:** PQC Implementation and Readiness Guide for Industry: govern, discover, prioritize, design, verify, and assure.
+
+**Long description:** A blue and teal cover shows a shield containing a lock beside the project title. The subtitle reads “Discover. Prioritize. Migrate. Verify. Assure.” Six numbered stage labels read Govern, Discover, Prioritize, Design, Verify, and Assure. The footer identifies NIST FIPS 203, 204, and 205, crypto-agility, and evidence at every gate. The SVG contains the same accessible title and description and serves as the editable source.
 
 ## `pqc-migration-lifecycle.jpg`
 
