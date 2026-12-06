@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "organization": "Example Industries (fictional)",
+  "assessment_date": "2026-12-06",
+  "scope": "One fictional staging API; demonstrates evidence reporting only",
+  "systems": [
+    {
+      "system_id": "EX-SYS-001",
+      "name": "Example public API",
+      "owner": "Example platform team",
+      "environment": "staging",
+      "criticality": "high",
+      "data_lifetime": "long",
+      "uses": [
+        {
+          "use_id": "EX-SYS-001-KEX",
+          "function": "key_exchange",
+          "protocol": "TLS 1.3",
+          "algorithm": "X25519MLKEM768",
+          "classification": "hybrid",
+          "deployment_state": "operational",
+          "target": "X25519MLKEM768",
+          "evidence": [
+            {
+              "kind": "live_observation",
+              "source": "Fictional sanitized TLS observation",
+              "observed_at": "2026-12-06",
+              "valid_until": "2027-03-06",
+              "result": "pass",
+              "observed_algorithm": "X25519MLKEM768"
+            },
+            {
+              "kind": "known_answer_test",
+              "source": "Fictional final-standard vector result",
+              "observed_at": "2026-12-06",
+              "result": "pass"
+            },
+            {
+              "kind": "negative_test",
+              "source": "Fictional classical-only and malformed-input test result",
+              "observed_at": "2026-12-06",
+              "result": "pass"
+            },
+            {
+              "kind": "interoperability_test",
+              "source": "Fictional client/server interoperability matrix",
+              "observed_at": "2026-12-06",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "use_id": "EX-SYS-001-AUTH",
+          "function": "signature",
+          "protocol": "X.509 TLS server authentication",
+          "algorithm": "ECDSA P-256",
+          "classification": "vulnerable",
+          "deployment_state": "operational",
+          "target": "An approved PQC certificate profile after ecosystem and policy review",
+          "evidence": [
+            {
+              "kind": "live_observation",
+              "source": "Fictional certificate inspection and verification record",
+              "observed_at": "2026-12-06",
+              "result": "pass",
+              "observed_algorithm": "ECDSA P-256"
+            }
+          ]
+        }
+      ],
+      "notes": "All data is fictional. Hybrid key establishment does not migrate the classical certificate signature."
+    }
+  ]
+}

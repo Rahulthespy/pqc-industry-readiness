@@ -1,0 +1,2 @@
+test_id,record_id,environment,authorization_reference,test_method,vector_or_protocol_source,expected_algorithm,observed_algorithm,expected_result,actual_result,client_library_version,server_library_version,authentication_result,evidence_source,tester,observed_at,valid_until,status,notes
+PROT-01,EXAMPLE-001,staging,example-written-authorization,Single TLS 1.3 connection,RFC 10024,X25519MLKEM768,X25519MLKEM768,pass,pass,OpenSSL 3.5.x,unknown,pass,controlled-evidence-reference,Example tester,2026-12-06,2027-03-06,example_only,Fictional example; not a real observation

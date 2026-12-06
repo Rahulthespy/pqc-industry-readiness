@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "PQC Implementation & Readiness Guide for Industry"
+message: "If you use this guide, please cite it as below."
+type: software
+authors:
+  - name: Rahulthespy
+date-released: 2026-12-06
+year: 2026
+repository-code: https://github.com/Rahulthespy/pqc-industry-readiness
+url: https://github.com/Rahulthespy/pqc-industry-readiness
+license: CC-BY-4.0 AND MIT
+keywords:
+  - post-quantum cryptography
+  - PQC
+  - cryptographic inventory
+  - crypto-agility
+  - red teaming
+  - self-testing
+  - readiness

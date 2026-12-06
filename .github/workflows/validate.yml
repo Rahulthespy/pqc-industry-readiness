@@ -1,0 +1,29 @@
+name: Validate guidance tooling
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit and local integration tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Validate the fictional assessment end to end
+        run: |
+          python3 tools/readiness_check.py examples/readiness-assessment.json --output "$RUNNER_TEMP/readiness-report.json"
+          python3 -m json.tool "$RUNNER_TEMP/readiness-report.json" >/dev/null
+      - name: Confirm strict mode detects the intentional migration gap
+        run: |
+          if python3 tools/readiness_check.py examples/readiness-assessment.json --strict >/dev/null; then
+            echo "Strict mode unexpectedly passed a partial migration" >&2
+            exit 1
+          fi

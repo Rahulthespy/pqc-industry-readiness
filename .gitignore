@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.evidence/
+evidence/
+private/
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.keylog
