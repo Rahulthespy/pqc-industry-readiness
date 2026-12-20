@@ -16,6 +16,10 @@ main{max-width:1080px;margin:0 auto;padding:42px 24px 54px;position:relative;z-i
 @media(max-width:680px){main{padding:26px 15px 34px}.hero{padding-bottom:24px}.hero:after{right:5px;top:3px;width:118px;height:110px;opacity:.5;border-radius:30px}h1{font-size:clamp(2.2rem,10vw,3.2rem);max-width:600px}.dek{font-size:1.02rem;padding-right:6px}.grid{grid-template-columns:1fr;gap:12px}.rating{min-height:0;padding:20px}.panel-head{display:block}.score b{font-size:3.15rem}.toggle button,.choices button{flex:1 1 auto}.stamp{font-size:.75rem}.panel,.next{padding:17px;border-radius:18px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
+<style>
+.watermark{display:flex;justify-content:flex-end;align-items:center;gap:9px;margin:12px 2px 0;color:#4d5f9c;font-size:.75rem;font-weight:800;letter-spacing:.11em;opacity:.62}
+.watermark:before{content:"";width:34px;height:1px;background:currentColor}
+</style>
 </head>
 <body>
 <main>
@@ -71,6 +75,7 @@ main{max-width:1080px;margin:0 auto;padding:42px 24px 54px;position:relative;z-i
   </ul>
 </section>
 <p class="foot"><strong>Important:</strong> This is not a claim that quantum computers can break current encryption today. NIST says it remains confident in its post-quantum cryptography standards; the reported research does not mean those standards are affected. Ratings summarize official guidance and are not probabilities.</p>
+<div class="watermark" aria-label="Watermark: Rambhul Singh">Rambhul Singh</div>
 </main>
 <script>
 const lensContent={
